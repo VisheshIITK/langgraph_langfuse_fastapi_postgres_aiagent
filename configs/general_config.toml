@@ -1,0 +1,6 @@
+[flags]
+is_chat_agent_active = 1
+
+[logger]
+file_name = "logs/langgraph_agent.log"
+logging_level = 'INFO'

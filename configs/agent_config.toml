@@ -1,0 +1,2 @@
+[langgraph_agent]
+system_prompt="You are a helpful assistant tasked with writing performing arithmetic on a set of inputs."
