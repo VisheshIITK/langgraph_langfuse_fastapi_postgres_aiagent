@@ -1,3 +1,4 @@
+import os
 from langchain_core.messages import HumanMessage, SystemMessage, RemoveMessage
 from langchain_openai import ChatOpenAI
 
@@ -27,12 +28,25 @@ class LanggraphAgent:
     def __init__(self):
         self.langfuse_handler = CallbackHandler()
         self.agent_config = get_config("configs/agent_config.toml")
+        
         self.tools = [add, multiply, divide]
         self.sys_msg = SystemMessage(content=self.agent_config["langgraph_agent"]["system_prompt"])
-        self.DB_URI = "postgresql://postgres:postgres@db:5432/langgraph"
-
+        self._create_db_conn_string()
+        logger.info("Langgraph agent initialized")
         # Build graph upon initialization
         # self.graph = self._graph_builder()
+
+    def _create_db_conn_string(self):
+        general_config = get_config("configs/general_config.toml")
+        db_config = general_config['db_config']
+
+        db_user = os.getenv(db_config['db_user'])
+        db_password = os.getenv(db_config['db_password'])
+        db_netloc = os.getenv(db_config['db_netloc'])
+        db_port = os.getenv(db_config['db_port'])
+        db_name = os.getenv(db_config['db_name'])
+
+        self.DB_URI = f"postgresql://{db_user}:{db_password}@{db_netloc}:{db_port}/{db_name}"
 
     def _node_assistant(self, state: State):
         summary = state.get("summary", "")
@@ -114,7 +128,6 @@ class LanggraphAgent:
             return output_message
 
     async def graph_stream(self, user_message: str):
-
         async with AsyncConnectionPool(conninfo=self.DB_URI, max_size=20, kwargs={"autocommit": True}) as pool:
             checkpointer = AsyncPostgresSaver(pool)
             await checkpointer.setup()

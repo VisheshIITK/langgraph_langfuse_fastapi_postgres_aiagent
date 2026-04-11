@@ -3,7 +3,7 @@
 # Load environment variables from .env file
 source ./.env
 
-IMAGE_NAME="${APP_NAME}:${TAG}"
+IMAGE_NAME="${env_app_name}:${TAG}"
 
 case $1 in 
     start)

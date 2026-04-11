@@ -1,6 +1,23 @@
+[app_info]
+app_name = "env_app_name"
+app_env = "env_app_env"
+
 [flags]
 is_chat_agent_active = 1
 
 [logger]
 file_name = "logs/langgraph_agent.log"
 logging_level = 'INFO'
+
+[db_config]
+db_user = "env_db_user"
+db_password = "env_db_password"
+db_name = "env_db_name"
+db_port = "env_db_port"
+db_netloc = "env_db_netloc"
+
+[api_keys]
+LANGFUSE_SECRET_KEY="LANGFUSE_SECRET_KEY"
+LANGFUSE_PUBLIC_KEY="LANGFUSE_PUBLIC_KEY"
+LANGFUSE_BASE_URL="https://cloud.langfuse.com"
+OPENAI_API_KEY="OPENAI_API_KEY"

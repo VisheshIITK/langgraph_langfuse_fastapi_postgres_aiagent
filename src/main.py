@@ -1,6 +1,7 @@
 import os
 from fastapi import FastAPI, APIRouter
 from utils.logger_setup import logger
+from utils.config_loader import get_config
 from apis.api import all_routers
 from dotenv import load_dotenv
 from langfuse import get_client
@@ -8,7 +9,9 @@ from chainlit.utils import mount_chainlit
 
 load_dotenv()
 
-app = FastAPI(title=os.environ.get("APP_NAME", "LangGraph Agent API"))
+general_config = get_config("configs/general_config.toml")
+
+app = FastAPI(title=os.getenv(general_config['app_info']['app_name']))
 
 app.include_router(all_routers)
 langfuse = get_client()

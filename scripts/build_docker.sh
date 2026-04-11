@@ -4,6 +4,6 @@
 source ./.env
 
 # Build the Docker image
-docker build -t $APP_NAME:$TAG .
+docker build -t $env_app_name:$TAG .
 
-echo "Docker image $APP_NAME:$TAG built successfully."
+echo "Docker image $env_app_name:$TAG built successfully."

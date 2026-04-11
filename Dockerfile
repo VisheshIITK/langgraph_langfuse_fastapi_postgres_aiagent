@@ -30,8 +30,6 @@ RUN poetry install --no-root
 # RUN useradd -m appuser && chown -R appuser:appuser /app
 # USER appuser
 
-EXPOSE 8000
-
 # Command to run the application
 # ENTRYPOINT ["/app/scripts/docker-entrypoint.sh"]
 CMD ["poetry", "run", "fastapi", "run", "--port", "8000", "--host", "0.0.0.0"]
